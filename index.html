@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>五片叶 · 武夷岩茶非遗制茶</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#EFE7D6;overflow:hidden}
+  :root{
+    --paper:#F4EEDF;--card:#FBF6EA;--ink:#1E1A15;--ink2:#3F362C;--muted:#7C6C58;
+    --line:#E0D2BA;--red:#9C3B2A;--dai:#4E6B5A;--gold:#B08A4A;
+    --serif:"Songti SC","SimSun","STSong",serif;
+    --kai:"Songti SC","SimSun","STSong",serif;
+    --sans:"Songti SC","SimSun","STSong",serif;
+  }
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:1000px;transform-origin:center;
+         background:var(--paper);font-family:var(--kai);color:var(--ink);overflow:hidden}
+  .bg{position:absolute;inset:0;width:1600px;height:1000px;opacity:.65}
+  .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,238,223,.2),rgba(244,238,223,.5))}
+  .frame{position:absolute;inset:26px;border:1px solid rgba(30,26,21,.22);pointer-events:none}
+
+  .top{position:absolute;left:80px;right:80px;top:38px;height:44px;display:flex;
+       align-items:center;justify-content:space-between;z-index:5}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);
+         font-size:22.5px;letter-spacing:.26em;color:var(--ink2)}
+  .brand b{color:var(--red)}
+  .nav{display:flex;align-items:center;gap:24px}
+  .rule{border:1px solid rgba(30,26,21,.3);font-family:var(--serif);font-size:17.5px;
+        letter-spacing:.16em;padding:5px 12px;color:var(--ink2);background:transparent;cursor:pointer}
+  a.rule{text-decoration:none;display:inline-block}
+  .rule:hover{border-color:var(--red);color:var(--red)}
+  .steps{display:flex;gap:16px}
+  .sn{display:flex;flex-direction:column;align-items:center;gap:4px;color:rgba(30,26,21,.4);cursor:pointer}
+  .sn .n{width:36px;height:36px;border:1px solid rgba(30,26,21,.25);border-radius:50%;
+         display:grid;place-items:center;font-family:var(--serif);font-size:18.75px;transition:.2s}
+  .sn .t{font-size:14.375px;letter-spacing:.14em;font-family:var(--sans)}
+  .sn.on{color:var(--red)} .sn.on .n{border-color:var(--red)}
+  .sn.done{color:rgba(156,59,42,.5)}
+
+  .screen{display:none}
+  .screen.on{display:block}
+
+  /* 游戏页 */
+  .head{position:absolute;left:300px;top:112px;width:1000px;z-index:4}
+  .eyebrow{font-family:var(--sans);font-size:15px;letter-spacing:.3em;color:var(--muted)}
+  .eyebrow-row{display:flex;align-items:center;gap:12px}
+  .stepknow{border:none;background:transparent;padding:0;color:var(--red);font-family:var(--sans);font-size:13.75px;
+            letter-spacing:.06em;cursor:pointer;border-bottom:1px solid rgba(156,59,42,.35)}
+  .stepknow:hover{color:var(--ink)}
+  h1{font-family:var(--serif);font-size:47.5px;letter-spacing:.03em;margin:8px 0 0;font-weight:600}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:20px;color:var(--ink2);margin-top:10px}
+  .headtools{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px}
+  .presets{display:flex;gap:10px;margin-top:0;flex:none}
+  .process{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:nowrap;
+           padding:6px 10px;border:1px solid rgba(30,26,21,.12);border-left:2px solid rgba(156,59,42,.35);
+           background:rgba(251,246,234,.55);font-family:var(--sans);font-size:12.5px;color:var(--muted);min-width:0}
+  .proc{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .proc b{font-family:var(--serif);font-size:17.5px;font-weight:500;color:var(--ink2);letter-spacing:.06em}
+  .proc .val{font-size:14.375px;color:var(--red);white-space:nowrap}
+  .proc .hint{font-size:13.125px;color:var(--muted);white-space:nowrap}
+  .proc input[type=range]{-webkit-appearance:none;appearance:none;width:120px;height:14px;background:transparent;cursor:pointer}
+  .proc input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(30,26,21,.25)}
+  .proc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:-4px}
+  .proc-status{display:inline-flex;align-items:center;gap:4px;font-size:13.75px;border:1px solid rgba(30,26,21,.15);
+               padding:2px 6px;background:rgba(244,238,223,.5);white-space:nowrap;color:var(--muted)}
+  .proc-status .proc-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);display:inline-block}
+  .proc-status.ok{color:var(--red);border-color:rgba(156,59,42,.35)}
+  .proc-status.ok .proc-dot{background:var(--red)}
+  .proc-status.warn{color:var(--gold);border-color:rgba(176,138,74,.4)}
+  .proc-status.warn .proc-dot{background:var(--gold)}
+  .proc-status.bad{color:#7A3C1E;border-color:rgba(122,60,30,.35)}
+  .proc-status.bad .proc-dot{background:#7A3C1E}
+  .seq{font-size:11.875px;color:var(--ink2);letter-spacing:.06em;border-bottom:1px dotted rgba(30,26,21,.3);padding-bottom:1px}
+  .seg{border:1px solid var(--line);background:transparent;padding:2px 7px;font-family:var(--sans);font-size:13.125px;
+       color:var(--ink2);cursor:pointer;white-space:nowrap}
+  .seg:hover{border-color:var(--red);color:var(--red)}
+  .seg.on{background:var(--ink);color:#F7F1E5;border-color:var(--ink)}
+  .preset{border:1px solid var(--line);background:transparent;padding:7px 16px;
+          font-family:var(--sans);font-size:16.25px;letter-spacing:.06em;color:var(--ink2);cursor:pointer;transition:.2s}
+  .preset:hover{border-color:var(--red);color:var(--red)}
+  .preset.on{background:var(--ink);border-color:var(--ink);color:#F7F1E5}
+
+  .axis{position:absolute;left:300px;width:1000px;z-index:4}
+  .axis.a1{top:310px}
+  .axis.a2{top:446px}
+  .axis-head{display:flex;justify-content:space-between;align-items:baseline}
+  .axis-name{font-family:var(--serif);font-size:25px;letter-spacing:.16em}
+  .pct{font-family:var(--sans);font-size:15px;color:var(--muted)}
+  .pct b{font-family:var(--serif);font-size:40px;color:var(--red);font-weight:400;margin-right:4px}
+  .axis.a2 .pct b{color:var(--dai)}
+  .track{position:relative;margin-top:8px;height:48px;cursor:grab;touch-action:none;outline:none}
+  .track:focus-visible{box-shadow:0 0 0 2px rgba(156,59,42,.2)}
+  .track::before{content:"";position:absolute;left:0;right:0;top:24px;height:1px;background:rgba(30,26,21,.28)}
+  .tick{position:absolute;top:16px;width:1px;height:8px;background:rgba(30,26,21,.25)}
+  .tick:nth-child(odd){top:12px;height:16px}
+  .thumb{position:absolute;top:-8px;width:48px;height:48px;transform:translateX(-50%) rotate(-14deg);
+         filter:drop-shadow(0 5px 7px rgba(60,30,15,.28));pointer-events:none;transition:left .05s linear}
+  .ends{display:flex;justify-content:space-between;margin-top:0;font-family:var(--sans);font-size:16.25px;color:var(--muted)}
+  .ends b{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink2)}
+  .ends .opt{cursor:pointer;padding:3px 8px;border:1px solid transparent;transition:.2s}
+  .ends .opt:hover{border-color:rgba(156,59,42,.3)}
+  .ends .opt.on{border-color:rgba(156,59,42,.45);background:rgba(156,59,42,.05)}
+  .ends .opt.on b{color:var(--red)}
+  .kinfo{width:18px;height:18px;border:1px solid rgba(156,59,42,.35);background:transparent;color:var(--red);
+         font-family:var(--sans);font-size:12.5px;line-height:1;cursor:pointer;margin-left:4px;padding:0;vertical-align:1px}
+  .kinfo:hover{background:rgba(156,59,42,.08)}
+
+  .result{position:absolute;left:300px;top:620px;width:1000px;height:210px;background:var(--card);
+          border:1px solid var(--line);box-shadow:0 16px 30px -26px rgba(60,40,20,.5);
+          display:flex;align-items:center;padding:18px 24px;gap:24px;z-index:4}
+  .r1{width:140px;border-right:1px solid rgba(30,26,21,.1);padding-right:14px}
+  .rnum{font-family:var(--serif);font-size:52.5px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+  .rnum #comboPct{font-size:52.5px}
+  .rnum span{font-size:20px;margin-left:2px}
+  .rlab{font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;color:var(--muted);margin-top:5px}
+  .rform{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .r2{flex:1}
+  .scores{display:flex;gap:34px}
+  .score .sl{font-family:var(--sans);font-size:13.75px;letter-spacing:.2em;color:var(--muted)}
+  .score .sv{font-family:var(--serif);font-size:52.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .score.eff .sv{color:var(--red)}
+  .explain{font-size:17.5px;line-height:1.7;color:var(--ink2);margin-top:6px}
+  .r3{width:240px;text-align:center}
+  .r3 .cl{font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:2px}
+  #plotPoint{transition:cx .2s,cy .2s}
+
+  .know{position:absolute;left:300px;top:848px;width:1000px;height:100px;background:var(--card);
+        border:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:18px;z-index:4}
+  .kicon{width:58px;height:58px;border:1.5px solid var(--red);color:var(--red);
+         display:grid;place-items:center;font-family:var(--serif);font-size:32.5px;flex:none}
+  .kbody h3{margin:0;font-family:var(--serif);font-size:22.5px;letter-spacing:.06em}
+  .kbody p{margin:3px 0 0;font-size:15.625px;color:var(--ink2);line-height:1.6}
+  .ksrc{font-family:var(--sans);font-size:13.125px;color:var(--red);letter-spacing:.06em;margin-left:auto;white-space:nowrap}
+
+  .next{position:absolute;right:80px;bottom:62px;font-family:var(--sans);font-size:17.5px;
+        letter-spacing:.14em;color:var(--ink2);z-index:4}
+  .next .btn{display:inline-block;border:1px solid var(--ink);padding:11px 26px;
+             font-size:17.5px;cursor:pointer;background:transparent}
+  .next .btn:hover{background:var(--ink);color:#F7F1E5}
+
+  /* 封面 */
+  .cover{position:absolute;inset:0;display:grid;place-items:center;z-index:3}
+  .cover-card{width:760px;padding:56px 70px 48px;background:var(--card);border:1px solid var(--line);
+              box-shadow:0 30px 60px -44px rgba(60,40,20,.6);text-align:center;position:relative}
+  .cover-card h1{font-size:115px;letter-spacing:.2em;margin:0;text-indent:.2em}
+  .cover-card h1 em{color:var(--red)}
+  .cover-card .sub{font-family:var(--serif);font-size:22.5px;letter-spacing:.34em;color:var(--muted);margin-top:14px}
+  .cover-card p{max-width:520px;margin:26px auto 0;font-size:20.625px;line-height:2;color:var(--ink2)}
+  .cover-card .go{margin-top:32px;border:1px solid var(--ink);background:transparent;padding:13px 40px;
+                  font-size:18.75px;letter-spacing:.3em;cursor:pointer}
+  .cover-card .go:hover{background:var(--ink);color:#F7F1E5}
+  .cover-card .meta{margin-top:22px;font-size:13.75px;letter-spacing:.18em;color:var(--muted);font-family:var(--sans)}
+
+  /* 结算 */
+  .endwrap{position:absolute;inset:0;display:grid;place-items:center;z-index:3}
+  .endcard{width:1000px;background:var(--card);border:1px solid var(--line);
+           box-shadow:0 30px 60px -44px rgba(60,40,20,.6);padding:34px 42px 28px}
+  .endhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(30,26,21,.12);padding-bottom:12px}
+  .endhead h2{margin:0;font-family:var(--serif);font-size:40px;letter-spacing:.14em;font-weight:600}
+  .endhead span{font-size:13.125px;letter-spacing:.2em;color:var(--muted);font-family:var(--sans)}
+  .endgrid{display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:center;margin-top:22px}
+  .tnum{font-family:var(--serif);font-size:107.5px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+  .tnum small{font-size:17.5px;color:var(--muted)}
+  .tlabel{font-size:13.75px;letter-spacing:.24em;color:var(--muted);font-family:var(--sans);margin-top:4px}
+  .tform{font-size:14.375px;color:var(--muted);font-family:var(--sans);margin-top:6px}
+  .grade{display:inline-block;margin-top:8px;border:1px solid var(--red);color:var(--red);
+         font-size:15px;letter-spacing:.2em;padding:3px 10px;font-family:var(--sans)}
+  .endname{font-family:var(--serif);font-size:35px;letter-spacing:.1em;margin:0 0 6px}
+  .verdict{font-size:17.5px;line-height:1.8;color:var(--ink2);margin:0}
+  .mini{display:flex;gap:26px;margin-top:12px;font-family:var(--sans);font-size:13.75px;color:var(--muted)}
+  .mini b{font-family:var(--serif);font-size:27.5px;color:var(--ink);font-weight:400;margin-right:4px}
+  .processline{font-family:var(--sans);font-size:13.125px;color:var(--muted);margin-top:5px;line-height:1.65;letter-spacing:.02em}
+  .rows{margin-top:16px;border-top:1px solid rgba(30,26,21,.1);padding-top:8px}
+  .rowhead{display:grid;grid-template-columns:56px 1fr 1fr 64px;gap:12px;font-size:12.5px;
+           color:var(--muted);letter-spacing:.14em;padding-bottom:4px;font-family:var(--sans)}
+  .row{display:grid;grid-template-columns:56px 1fr 1fr 64px;gap:12px;align-items:center;padding:5px 0;
+       font-size:16.25px;font-family:var(--sans);color:var(--ink2)}
+  .row .nm{font-family:var(--serif);font-size:18.75px}
+  .bar2{height:2px;background:rgba(30,26,21,.1);position:relative}
+  .bar2 i{position:absolute;left:0;top:0;height:2px;background:var(--red)}
+  .bar2.j i{background:var(--dai)}
+  .row .tag{text-align:right;font-size:13.75px;color:var(--muted);white-space:nowrap}
+  .endact{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+  .endact .note{font-size:13.125px;color:var(--muted);font-family:var(--sans)}
+  .endact button{border:1px solid var(--ink);background:transparent;padding:10px 24px;
+                 font-size:16.25px;letter-spacing:.14em;cursor:pointer;font-family:var(--sans)}
+
+  /* 弹层 */
+  .modal{position:absolute;inset:0;z-index:30;background:rgba(31,26,21,.45);display:none;place-items:center;padding:40px}
+  .modal.on{display:grid}
+  .modal-box{width:760px;max-height:820px;overflow:auto;background:var(--card);border:1px solid var(--line);
+             padding:34px 40px;position:relative;box-shadow:0 30px 60px -40px rgba(50,30,15,.6)}
+  .modal-box h3{margin:0 0 14px;font-family:var(--serif);font-size:32.5px;letter-spacing:.12em}
+  .modal-box h4{margin:18px 0 6px;font-family:var(--serif);font-size:21.25px;letter-spacing:.08em;color:var(--zhe)}
+  .modal-box p{margin:0 0 8px;font-size:17.5px;line-height:1.85;color:var(--ink2)}
+  .modal-box .q{font-family:var(--serif);font-size:18.75px;line-height:1.85;color:var(--ink);
+                border-left:2px solid rgba(156,59,42,.4);padding-left:12px;margin:8px 0}
+  .modal-box table{border-collapse:collapse;width:100%;margin-top:6px;font-size:16.25px}
+  .modal-box th,.modal-box td{border-bottom:1px solid rgba(30,26,21,.1);padding:7px 8px;text-align:left}
+  .modal-box th{font-family:var(--serif);font-weight:600}
+  .modal-box .close{position:absolute;right:20px;top:14px;border:none;background:transparent;
+                    font-size:27.5px;color:var(--muted);cursor:pointer}
+  .modalnote{font-size:13.75px;line-height:1.7;color:var(--muted);margin-top:12px}
+  .knowlist{margin-top:12px}
+  .knowitem{border-left:2px solid rgba(156,59,42,.4);padding:8px 12px 8px 14px;margin:10px 0;background:rgba(244,238,223,.38)}
+  .knowtext{font-family:var(--kai);font-size:17.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap}
+  .knowmeta{font-family:var(--sans);font-size:13.125px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+  .simtag{display:inline-block;margin-top:5px;border:1px solid rgba(156,59,42,.35);color:var(--red);
+          font-family:var(--sans);font-size:11.25px;letter-spacing:.06em;padding:1px 5px;line-height:1.5}
+  .chip{display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+  .chip i{width:20px;height:20px;border:1.5px solid var(--red);color:var(--red);display:grid;place-items:center;
+          font-family:var(--serif);font-size:12.5px;font-style:normal}
+  .chip span{font-family:var(--sans);font-size:13.75px;color:var(--red);letter-spacing:.06em}
+
+  /* ===== 2026 concept layout ===== */
+  .top{top:18px;height:34px}
+  .brand{font-size:17.5px;letter-spacing:.2em;white-space:nowrap}
+  .nav{gap:14px}
+  .rule{font-size:13.75px;padding:4px 9px;letter-spacing:.1em}
+  .steps{gap:10px}
+  .sn .n{width:26px;height:26px;font-size:15px}
+  .sn .t{font-size:11.25px;letter-spacing:.1em}
+  .head{left:200px;top:64px;width:1200px}
+  .eyebrow-row{gap:0}
+
+  .controls{position:absolute;left:200px;top:242px;width:1200px;z-index:4;display:flex;flex-direction:column;gap:8px}
+  .ctrlrow{display:grid;grid-template-columns:230px 1fr 300px;gap:16px;height:105px;align-items:center}
+  .ctrlleft,.ctrlright{display:grid;grid-template-rows:62px auto;gap:3px;align-items:start;min-width:0}
+  .ctrlleft .axis-name,.ctrlright .pct{display:flex;align-items:center;height:62px}
+  .ctrlleft .axis-name{font-family:var(--serif);font-size:37.5px;letter-spacing:.16em;color:var(--ink)}
+  .ctrlright .pct{font-family:var(--sans);font-size:22.5px;color:var(--muted)}
+  .ctrlright .pct b{font-family:var(--serif);font-size:60px;color:var(--red);font-weight:400;margin-right:4px}
+  .ctrlrow.judge .pct b{color:var(--dai)}
+  .ctrlrow .opt{display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);font-size:24.375px;color:var(--muted);white-space:normal;cursor:pointer;border:1px solid transparent;padding:3px 0;transition:.2s}
+  .ctrlrow .opt b{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink2)}
+  .ctrlrow .opt.on b{color:var(--red)}
+  .ctrlrow .opt:hover b{color:var(--red)}
+  .ctrlrow .track{margin-top:0;width:100%;height:72px}
+  .ctrlrow .track::before{top:36px}
+  .ctrlrow .tick{top:28px;height:16px}
+  .ctrlrow .tick:nth-child(odd){top:22px;height:28px}
+  .ctrlrow .thumb{top:0;width:72px;height:72px}
+  .ctrlrow .thumb svg{width:100%;height:100%}
+
+  .result{left:200px;top:472px;width:1200px;height:92px;padding:2px 18px;gap:14px;
+          background:rgba(251,246,234,.64);backdrop-filter:blur(2px)}
+  .r1{width:118px;padding-right:10px}
+  .r1 .rform,.r1 .simtag{display:none}
+  .r1 .rnum,.r1 .rnum #comboPct{font-size:52.5px}
+  .r2 .score .sv{font-size:52.5px}
+  .r2 .explain{font-size:17.5px;line-height:1.2;margin-top:3px}
+  .r3{width:180px;border-left:1px solid rgba(30,26,21,.12);padding-left:12px}
+  .r3 svg{width:160px;height:65px}
+  .r3 .cl{font-size:12.5px}
+
+  .midStrip{position:absolute;left:200px;top:574px;width:1200px;height:105px;z-index:4;
+            background:rgba(251,246,234,.62);backdrop-filter:blur(2px);border:1px solid var(--line);
+            display:flex;align-items:center;gap:12px;padding:6px 14px;box-sizing:border-box}
+  .midlabel{font-family:var(--serif);font-size:20px;letter-spacing:.08em;color:var(--ink2);
+            border-left:1px solid rgba(30,26,21,.15);padding-left:12px;flex:none}
+  .midStrip .process{flex:1;flex-direction:column;align-items:stretch;justify-content:center;border:0;background:transparent;padding:0;gap:4px;width:auto;min-width:0}
+  .midStrip .proc{width:100%;flex-wrap:wrap;white-space:normal;gap:5px}
+  .midStrip .proc b{font-size:17.5px}
+  .midStrip .proc .val{font-size:13.75px}
+  .midStrip .proc .hint{font-size:12.5px}
+  .midStrip .proc-status{font-size:13.125px}
+  .midStrip .proc input[type=range]{width:120px}
+  .midStrip .seg{font-size:13.125px;padding:2px 7px}
+  .midStrip .seq{font-size:12.5px}
+
+  .know{left:200px;top:689px;width:1200px;height:105px;padding:10px 18px;background:rgba(251,246,234,.64);
+        backdrop-filter:blur(2px)}
+  .know .kbody{flex:1;min-width:0}
+  .know .ksrc{margin-left:auto}
+  .know .kbody h3{font-size:22.5px}
+  .know .kbody p{font-size:15.625px;line-height:1.55}
+
+  .bigtrigger{border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-family:var(--sans);vertical-align:middle;text-align:left}
+  .bigseal{width:34px;height:34px;border:2px solid var(--red);display:grid;place-items:center;color:var(--red);font-family:var(--serif);font-size:22.5px;line-height:1;background:rgba(251,246,234,.75);flex:none}
+  .bigtxt{display:flex;flex-direction:column;line-height:1.15;font-family:var(--serif);font-size:20px;letter-spacing:.04em}
+  .bigtxt small{font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+  .bigkinfo{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:0;cursor:pointer;vertical-align:middle;margin-left:5px}
+  .bigkinfo .bigseal{width:28px;height:28px;font-size:18.75px}
+  .bigkinfo small{font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.05;display:block}
+
+  .modal-box{width:1000px;max-width:1000px;background:rgba(251,246,234,.72);backdrop-filter:blur(3px)}
+  .cover-card{background:rgba(251,246,234,.72);backdrop-filter:blur(2px)}
+  .endcard{background:rgba(251,246,234,.72);backdrop-filter:blur(2px)}
+
+  /* ===== final tuning: readable result card, larger chart, bigger process/knowledge text, control hints ===== */
+  .result{height:120px!important;padding:3px 18px!important}
+  .r1{width:112px!important}
+  .r1 .rnum,.r1 .rnum #comboPct{font-size:48.75px!important}
+  .r1 .rnum span{font-size:18.75px!important}
+  .r1 .rlab{font-size:11.875px!important}
+  .r2 .score .sl{font-size:13.125px!important}
+  .r2 .score .sv{font-size:48.75px!important}
+  .r2 .explain{font-size:16.875px!important}
+  .r3{width:250px!important}
+  .r3 svg{width:230px!important;height:100px!important}
+  .r3 .cl{font-size:11.875px!important}
+  .midStrip{top:602px!important;height:125px!important}
+  .know{top:737px!important;height:125px!important}
+  .midStrip .bigtxt{font-size:22.5px!important}
+  .midStrip .bigtxt small{font-size:13.75px!important}
+  .midStrip .midlabel{font-size:22.5px!important}
+  .midStrip .proc b{font-size:20px!important}
+  .midStrip .proc .val{font-size:16.25px!important}
+  .midStrip .proc .hint{font-size:15px!important}
+  .midStrip .proc-status{font-size:15px!important}
+  .midStrip .seg{font-size:15px!important;padding:3px 9px!important}
+  .midStrip .seq{font-size:14.375px!important}
+  #stepModal .modal-box h3{font-size:36px!important}
+  #stepModal .modalnote{font-size:15px!important}
+  #stepModal .knowtext{font-size:20px!important}
+  #stepModal .knowmeta{font-size:14.5px!important}
+  .ctrlrow{position:relative}
+  .ctrlrow::before{content:"拖动滑块";position:absolute;left:50%;top:1px;transform:translateX(-50%);
+    font-family:var(--sans);font-size:13.75px;color:var(--muted);letter-spacing:.06em;pointer-events:none;white-space:nowrap}
+  .ctl-hint{font-family:var(--sans);font-size:13.75px;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+
+  .know .kbody h3{font-size:25px!important}
+  .know .kbody p{font-size:17.5px!important;line-height:1.5!important}
+  .know .ksrc{font-size:15px!important}
+  .know .bigtxt{font-size:22.5px!important}
+  .know .bigtxt small{font-size:13.75px!important}
+
+  /* ===== remove map, move fixed top row down, add previous button ===== */
+  .top{top:36px!important}
+  .head{top:78px!important}
+  #controls{top:256px!important}
+  .result{top:486px!important}
+  .midStrip{top:616px!important}
+  .know{top:751px!important}
+  .prev{position:absolute;left:80px;bottom:62px;font-family:var(--sans);font-size:14px;letter-spacing:.14em;color:var(--ink2);z-index:4}
+  .prev .btn{display:inline-block;border:1px solid var(--ink);padding:11px 26px;font-size:14px;cursor:pointer;background:transparent}
+  .prev .btn:hover{background:var(--ink);color:#F7F1E5}
+
+  .ctrlleft,.ctrlright{grid-template-rows:62px 30px!important}
+  .ctrlrow .opt{height:30px!important;line-height:30px!important;white-space:nowrap!important;align-items:center!important}
+  .ctrlrow .opt b{line-height:1!important}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg class="bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F8F2E3"/><stop offset="100%" stop-color="#DFE9D6"/>
+      </linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8FA88A"/><stop offset="100%" stop-color="#B9CBB0"/>
+      </linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <path d="M0 470 L140 400 L260 448 L380 372 L500 440 L640 392 L780 452 L920 390 L1060 446 L1200 398 L1340 450 L1470 406 L1600 468 L1600 620 L0 620 Z"
+          fill="#A9BCA2" opacity=".6" filter="url(#soft)"/>
+    <path d="M-40 700 C260 590 520 580 760 622 C1010 666 1240 630 1640 690 L1640 1040 L-40 1040 Z"
+          fill="url(#hill)" opacity=".55"/>
+    <g stroke="#6E8A5C" stroke-width="12" fill="none" opacity=".3" stroke-linecap="round">
+      <path d="M-40 800 C280 710 520 696 780 732 C1040 768 1280 736 1640 790"/>
+      <path d="M-40 850 C280 760 520 746 780 782 C1040 818 1280 786 1640 840"/>
+      <path d="M-40 900 C280 810 520 796 780 832 C1040 868 1280 836 1640 890"/>
+    </g>
+  </svg>
+  <div class="veil"></div>
+  <div class="frame"></div>
+
+  <header class="top">
+    <div class="brand">◍ 五片叶 · <b>武夷岩茶</b> 非遗制茶</div>
+    <div class="nav">
+      <button class="rule" id="ruleBtn">规 则</button>
+      <div class="steps" id="steps"></div>
+    </div>
+  </header>
+
+  <!-- 封面 -->
+  <section class="screen on" id="cover">
+    <div class="cover">
+      <div class="cover-card">
+        <h1>五片<em>叶</em></h1>
+        <div class="sub">武夷岩茶 · 非遗制茶抉择</div>
+        <p>同一片叶子，五道工序。<br>每拖一次滑块，你就交出一点手艺，换回一点效率。<br>五幕之后，看看这门手艺还在不在。</p>
+        <button class="go" id="startBtn">展 卷 · 开 始</button>
+        <div class="meta">五幕 · 约五分钟 · 没有标准答案</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 游戏 -->
+  <section class="screen" id="game">
+    <div class="head">
+      <div class="eyebrow-row">
+        <div class="eyebrow" id="eyebrow">03 / 05 · 做 青</div>
+      </div>
+      <h1 id="headTitle">做青：<em>手工经验</em>与<em>设备</em>，如何配合？</h1>
+      <div class="sub">选择参考选项，或拖动两根主滑块，调整本幕工艺参数；分数为游戏模拟，不代表真实茶叶生产决策</div>
+      <div class="headtools">
+        <div class="presets">
+          <button class="preset" data-preset="hand">手工优先</button>
+          <button class="preset on" data-preset="balance">均衡做青</button>
+          <button class="preset" data-preset="machine">机械辅助</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="ctrlrow">
+        <div class="ctrlleft">
+          <span class="axis-name">器具</span>
+          <span class="opt" id="toolL"><b>手</b> · 手工摇青</span>
+        </div>
+        <div class="ctrltrack">
+          <div class="track" id="trackTool" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28">
+            <div class="tick" style="left:0%"></div><div class="tick" style="left:10%"></div><div class="tick" style="left:20%"></div>
+            <div class="tick" style="left:30%"></div><div class="tick" style="left:40%"></div><div class="tick" style="left:50%"></div>
+            <div class="tick" style="left:60%"></div><div class="tick" style="left:70%"></div><div class="tick" style="left:80%"></div>
+            <div class="tick" style="left:90%"></div><div class="tick" style="left:100%"></div>
+            <div class="thumb" id="thumbTool">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.5 6.8 4 11.2 4 15.3 4 19 7.6 22 12 22s8-3 8-6.7c0-4.1-2.5-8.5-8-13.3Z" fill="#9C3B2A" stroke="#6E2418" stroke-width=".9"/>
+                <path d="M12 21V7" stroke="#F3ECDD" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M12 15l3.4-2.6M12 11.5L8.8 9" stroke="#F3ECDD" stroke-width=".8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="ctrlright">
+          <span class="pct"><b id="toolPct">28%</b>机械化</span>
+          <span class="opt" id="toolR"><b>械</b> · 机械设备</span>
+        </div>
+      </div>
+
+      <div class="ctrlrow judge">
+        <div class="ctrlleft">
+          <span class="axis-name">判断</span>
+          <span class="opt" id="judgeL"><b>眼</b> · 看青/看天</span>
+        </div>
+        <div class="ctrltrack">
+          <div class="track" id="trackJudge" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+            <div class="tick" style="left:0%"></div><div class="tick" style="left:10%"></div><div class="tick" style="left:20%"></div>
+            <div class="tick" style="left:30%"></div><div class="tick" style="left:40%"></div><div class="tick" style="left:50%"></div>
+            <div class="tick" style="left:60%"></div><div class="tick" style="left:70%"></div><div class="tick" style="left:80%"></div>
+            <div class="tick" style="left:90%"></div><div class="tick" style="left:100%"></div>
+            <div class="thumb" id="thumbJudge">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.5 6.8 4 11.2 4 15.3 4 19 7.6 22 12 22s8-3 8-6.7c0-4.1-2.5-8.5-8-13.3Z" fill="#4E6B5A" stroke="#33483D" stroke-width=".9"/>
+                <path d="M12 21V7" stroke="#F3ECDD" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M12 15l3.4-2.6M12 11.5L8.8 9" stroke="#F3ECDD" stroke-width=".8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="ctrlright">
+          <span class="pct"><b id="judgePct">60%</b>机械化</span>
+          <span class="opt" id="judgeR"><b>表</b> · 机械设备</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="r1">
+        <div class="rnum"><span id="comboPct">41</span><span>%</span></div>
+        <div class="rlab">本幕综合机械化</div>
+        <div class="rform" id="formula">28 × 0.6 ＋ 60 × 0.4<br>＝ 40.8 ≈ 41</div>
+        <div class="simtag">教学模拟 · 非实测</div>
+      </div>
+      <div class="r2">
+        <div class="scores">
+          <div class="score"><div class="sl">匠 心 · 累计</div><div class="sv" id="craftNum">68</div></div>
+          <div class="score eff"><div class="sl">效 率 · 累计</div><div class="sv" id="effNum">32</div></div>
+        </div>
+        <div class="explain" id="explain">当前方案：器具偏手工，判断更多依赖设备。</div>
+      </div>
+      <div class="r3">
+        <div class="cl">匠 心 ↑</div>
+        <svg width="230" height="160" viewBox="0 0 230 160">
+          <rect x="20" y="10" width="190" height="140" fill="none" stroke="rgba(30,26,21,.18)"/>
+          <line x1="20" y1="150" x2="210" y2="150" stroke="rgba(30,26,21,.25)"/>
+          <line x1="20" y1="10" x2="20" y2="150" stroke="rgba(30,26,21,.25)"/>
+          <line x1="115" y1="10" x2="115" y2="150" stroke="rgba(30,26,21,.1)" stroke-dasharray="3 4"/>
+          <line x1="20" y1="80" x2="210" y2="80" stroke="rgba(30,26,21,.1)" stroke-dasharray="3 4"/>
+          <circle id="plotGhost" cx="81" cy="55" r="6" fill="none" stroke="#9C3B2A" stroke-width="1.2" stroke-opacity=".35" stroke-dasharray="2 3" style="display:none"/>
+          <circle id="plotPoint" cx="81" cy="55" r="7" fill="#9C3B2A"/>
+          <text x="91" y="59" font-size="12.5" fill="#9C3B2A" font-family="Songti SC, SimSun, serif">你在这里</text>
+          <text x="210" y="158" font-size="11.25" fill="#7C6C58" text-anchor="end" font-family="Songti SC, SimSun, serif">效 率 →</text>
+          <text x="20" y="158" font-size="11.25" fill="#7C6C58" font-family="Songti SC, SimSun, serif">0</text>
+          <text x="210" y="22" font-size="11.25" fill="#7C6C58" text-anchor="end" font-family="Songti SC, SimSun, serif">100</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="midStrip" id="midStrip">
+      <button class="bigtrigger" id="stepKnow" type="button">
+        <span class="bigseal">知</span><span class="bigtxt">工序知识<small>点击查看</small></span>
+      </button>
+      <span class="midlabel">工艺参数</span>
+      <div class="process" id="process" title="工艺参数：只生成工艺记录与状态提示，不进入 C/E/T"></div>
+    </div>
+
+    <div class="know">
+      <div class="kbody">
+        <h3 id="kcTitle">晾青 ⇌ 摇青，交替循环</h3>
+        <p id="kcText">用手工水筛摇青，茶青与筛面、茶青之间相互摩擦碰撞；摇后晾青，反复多次。到“三红七绿”，即可炒青。</p>
+      </div>
+      <span class="ksrc" id="kcSrc">S01 · 5.3.1</span>
+    </div>
+
+    <div class="next">
+      <span class="btn" id="nextBtn">下一幕 →</span>
+    </div>
+    <div class="prev" id="prevWrap">
+      <span class="btn" id="prevBtn">← 上一幕</span>
+    </div>
+  </section>
+
+  <!-- 结算 -->
+  <section class="screen" id="end">
+    <div class="endwrap">
+      <div class="endcard">
+        <div class="endhead">
+          <h2>传承档案</h2><span>五片叶 · 终</span>
+        </div>
+        <div class="endgrid">
+          <div>
+            <div class="tnum"><span id="tNum">0</span><small> / 100</small></div>
+            <div class="tlabel">技 艺 保 留 度</div>
+            <div class="tform" id="tForm"></div>
+            <div class="grade" id="tGrade">—</div>
+          </div>
+          <div>
+            <h3 class="endname" id="endName">—</h3>
+            <p class="verdict" id="endVerdict"></p>
+            <div class="mini">
+              <span><b id="endCraft">0</b>匠心</span>
+              <span><b id="endEff">0</b>效率</span>
+              <span><b id="endHand">0</b>道手工</span>
+            </div>
+            <div class="processline" id="endProcess"></div>
+          </div>
+        </div>
+        <div class="rows" id="endRows"></div>
+        <div class="endact">
+          <div class="note">依据 DB35/T 2157—2023 与公开报道 · 教学模拟，不代表真实茶叶评分</div>
+          <button id="restartBtn">再来一次</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 规则弹层 -->
+  <div class="modal" id="ruleModal">
+    <div class="modal-box">
+      <button class="close" id="ruleClose">×</button>
+      <h3>规 则</h3>
+      <p>五道工序，每道两根滑块：<b>器具</b>（左手工、右机械）与<b>判断</b>（左看叶、右看表）。</p>
+      <p>本幕机械化 ＝ 器具 × 0.6 ＋ 判断 × 0.4。器具是看得见的机械化，判断是看不见的机械化。</p>
+      <table>
+        <tr><th>工序</th><th>权重</th></tr>
+        <tr><td>采青</td><td>15%</td></tr>
+        <tr><td>萎凋</td><td>15%</td></tr>
+        <tr><td><b>做青</b></td><td><b>30%</b></td></tr>
+        <tr><td>杀青</td><td>15%</td></tr>
+        <tr><td><b>焙火</b></td><td><b>25%</b></td></tr>
+      </table>
+      <h4>怎么算</h4>
+      <p>匠心 ＝ 100 − 五道工序「本幕机械化 × 权重」之和；效率 ＝ 100 − 匠心。</p>
+      <p>技艺保留度 ＝ 匠心 × 0.8 ＋ 手工占比 × 0.2。手工占比 ＝ 本幕机械化 ≤ 33% 的工序数 ÷ 5。</p>
+      <h4>结局</h4>
+      <p>结局：匠心 &lt; 35 失传；效率 ≥ 62 茶厂老板；匠心 &gt; 70 孤守；匠心 ≥ 52 且保留度 ≥ 50 活态传承；其余普通茶农。</p>
+      <h4>工艺参数</h4>
+      <p>每幕另有 1–2 个工艺参数：开面度、复式萎凋/晒青程度、做青总时长、双炒双揉、足火时长。它们只生成“工艺记录”和状态提示，<b>不进入匠心 / 效率 / 保留度</b>。</p>
+      <p>8–10h、约 7h 等是传统技艺的描述性参考，不是 S01 的强制参数；工艺状态的区间映射为教学模拟设定。</p>
+      <p class="modalnote">以上权重、阈值与结局为游戏规则设定，不是真实茶叶质量评分标准。</p>
+    </div>
+  </div>
+
+  <!-- 工序知识弹层 -->
+  <div class="modal" id="stepModal">
+    <div class="modal-box">
+      <button class="close" id="stepClose">×</button>
+      <h3 id="stepTitle">工序知识</h3>
+      <p class="modalnote">以下选自《非物质文化遗产 武夷岩茶传统制作技艺 DB35/T 2157-2023》的原文。</p>
+      <div class="knowlist" id="stepList"></div>
+    </div>
+  </div>
+
+  <!-- 手工/机械辅助知识弹层 -->
+  <div class="modal" id="sideModal">
+    <div class="modal-box">
+      <button class="close" id="sideClose">×</button>
+      <h3 id="sideTitle">辅助知识</h3>
+      <p class="modalnote">同一段原文可能同时涉及手工与机械两端。</p>
+      <div class="knowlist" id="sideList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+
+const REVIEWED = {
+ "K": {
+  "K01": {
+   "theme": "采青",
+   "text": "“当新梢形成驻芽，顶叶展开后采3～4叶，俗称开面采。”",
+   "source": "S01",
+   "loc": "5.1 采摘"
+  },
+  "K02": {
+   "theme": "采青",
+   "text": "“采摘要求掌心向上，以食指钩住鲜叶，用拇指指头之力，将新梢摘断。”",
+   "source": "S01",
+   "loc": "5.1 采摘"
+  },
+  "K03": {
+   "theme": "萎凋",
+   "text": "“茶青倒入青弧内，抖松散热，再经过开青，将茶青均匀平铺于水筛上，置于太阳光下进行晒青，晒青时间应根据茶青老嫩、品种、采摘时间、产地、气候等因素决定，期间可翻拌茶青1～2次，可采用“两晒两晾”方式。”",
+   "source": "S01",
+   "loc": "5.2.1 日光倒青"
+  },
+  "K04": {
+   "theme": "萎凋",
+   "text": "“将茶青摊于青楼二层的竹帘上，用柴火加温。期间适时翻拌茶青，使茶青受热均匀。”",
+   "source": "S01",
+   "loc": "5.2.2 加温倒青"
+  },
+  "K05": {
+   "theme": "萎凋",
+   "text": "“茶青由鲜绿色转为暗绿色，叶面失去光泽，用手触摸茶青质地转为稍软，第二叶自然下垂，由青气转为略带清香，即可进入做青工序。”",
+   "source": "S01",
+   "loc": "5.2.3 倒青程度"
+  },
+  "K06": {
+   "theme": "萎凋",
+   "text": "“将青叶放在太阳光下进行第一次晒青，到一定程度收起，放到阴凉处摊晾，尔后在太阳光下进行第二次晒青，达到适度后，收到青间晾青的过程。”",
+   "source": "S01",
+   "loc": "3 术语 两晒两晾"
+  },
+  "K07": {
+   "theme": "做青",
+   "text": "“通过晾青、摇青，再晾青、摇青，交替循环，反复多次，根据“看青做青、看天做青”的原则来决定摇青次数和轻重以及晾青厚度和时间，当青叶呈现“绿叶红镶边”，为“三红七绿”时，即可进入炒青工序。”",
+   "source": "S01",
+   "loc": "5.3.1 概述"
+  },
+  "K08": {
+   "theme": "做青",
+   "text": "“根据茶树的品种、采青时间、产地、老嫩度、倒青程度等不同情况来决定做青的手法和程度的掌控。”",
+   "source": "S01",
+   "loc": "3 术语 看青做青"
+  },
+  "K09": {
+   "theme": "做青",
+   "text": "“根据季节、天气、温湿度等不同情况来决定做青的手法和程度的掌控。”",
+   "source": "S01",
+   "loc": "3 术语 看天做青"
+  },
+  "K10": {
+   "theme": "做青",
+   "text": "“用水筛进行手工摇青，使青叶在水筛面上作旋转与翻滚运动，茶青与筛面、茶青之间相互摩擦碰撞，经过多次摇青后，让青叶呈现绿叶红镶边，重摇时可以加以“做手”。根据“看青做青”的原则来决定摇青程度，每次摇青后，茶青都呈现出不同程度的还阳状态。”",
+   "source": "S01",
+   "loc": "5.3.2 摇青"
+  },
+  "K11": {
+   "theme": "做青",
+   "text": "“亦称碰青，将双掌直竖，用双手将茶青挤合放松，进行轻轻拍打抖碰，使青叶互碰而磨擦，以弥补摇青不足。”",
+   "source": "S01",
+   "loc": "5.3.3 做手"
+  },
+  "K12": {
+   "theme": "做青",
+   "text": "“每次摇青后将茶青收拢或并筛，前期薄摊，中后期逐渐堆厚成“鸟巢”状，放置于青架上进行摊晾发酵，根据“看青做青、看天做青”的原则来决定晾青厚度和时间，每次晾青，茶青退青达一定程度时，即可进行下一次摇青。”",
+   "source": "S01",
+   "loc": "5.3.4 晾青"
+  },
+  "K13": {
+   "theme": "做青",
+   "text": "“青叶经过摇青后，叶片呈充盈紧张的状态，叶面恢复光泽。”（还阳）“青叶经过晾青后，叶面失去光泽呈萎软状态，青气消退。”（退青）",
+   "source": "S01",
+   "loc": "3 术语 还阳 退青"
+  },
+  "K14": {
+   "theme": "做青",
+   "text": "“青叶经过做青后，青叶中间呈现绿色而叶缘为朱红色。”（绿叶红镶边）“做青适度的茶青绿叶红镶边的程度为三成红七成绿左右。”（三红七绿）",
+   "source": "S01",
+   "loc": "3 术语 绿叶红镶边 三红七绿"
+  },
+  "K15": {
+   "theme": "杀青",
+   "text": "“宜使用斜锅进行炒青，当锅底壁发白，手伸至锅口上方手背有一定灼热感但又可承受时，则锅温已达到初炒温度要求。将适量做青叶投入锅内进行炒青，当青叶变软，炒熟，炒透时即可起锅进行初揉。炒青有团炒、翻炒、吊炒三种手法，前期团炒，中期翻炒，后期吊炒。”",
+   "source": "S01",
+   "loc": "5.4.1 概述"
+  },
+  "K16": {
+   "theme": "杀青",
+   "text": "“双手手指分开，执茶青呈球形，用手不离叶、茶青不散开的方式在锅中滚炒，以快速提高叶温。”（团炒）“炒时双手手指并拢，手心先向下呈半圆形从锅中向锅边移动，至手掌边相靠时手心即翻转向上，将茶青整体自下而上、由里向外翻动。”（翻炒）“手执茶青向上离锅心一定的高度，停留片刻后使茶青呈松散状飘落入锅，如此往复。”（吊炒）",
+   "source": "S01",
+   "loc": "5.4.2—5.4.4"
+  },
+  "K17": {
+   "theme": "杀青",
+   "text": "“青叶起锅后置于揉茶苈上趁热揉捻，中间解块一次。揉捻至茶汁部分外溢黏手，茶叶基本卷成条索，即可解块复炒。采用双手向左右前方交叉式的倒蝶形回转手法揉捻，一手拇指打开加压搓揉，另一手手指并拢护住茶团为推进动力，双手交叉替换进行。”",
+   "source": "S01",
+   "loc": "5.5 初揉"
+  },
+  "K18": {
+   "theme": "杀青",
+   "text": "“用双手将初揉的茶叶呈圆形散铺于锅中，用双手指尖收聚茶叶翻面，重复几次后即可起锅复揉。”（复炒）“揉法同初揉，揉速稍加快，使条索进一步卷曲紧结，茶汁充分溢出，即可解块送入焙间初焙。”（复揉）",
+   "source": "S01",
+   "loc": "5.6—5.7"
+  },
+  "K19": {
+   "theme": "焙火",
+   "text": "“亦称毛火、走水焙、抢水焙。经过“双炒双揉”后的茶叶送入焙间，倒入焙笼中的焙筛上，并薄摊均匀，然后将焙笼移至焙窟上，采用明火烘焙。用手判断茶叶接近半干时即应翻焙……当茶叶不粘手并有刺手感时即可下焙进行扬簸。”",
+   "source": "S01",
+   "loc": "5.8 初焙"
+  },
+  "K20": {
+   "theme": "焙火",
+   "text": "“初焙后的茶叶倒入簸箕，每2焙笼茶叶做1次扬簸，使叶温下降，并扬去碎末、三角片、轻条、梗皮及夹杂物。”（扬簸）“手握凉索叶变软，闻之有熟化果香，色泽变为油亮沙黄（俗称宝色或蛙皮绿），即可进行拣剔。”（凉索）“拣去黄片、茶梗、三角片、夹杂物等……即可进行复焙。”（拣剔）",
+   "source": "S01",
+   "loc": "5.9—5.11"
+  },
+  "K21": {
+   "theme": "焙火",
+   "text": "“焙至用手捻茶成末即可进行吃火。”（复焙）“对足干茶叶再进行烘焙，根据产品要求确定焙火程度。焙足，焙透，焙匀后即可进行团包。”（吃火）“补火俗称“坑火”，补火时焙笼较高的一端朝上，将团包茶叠放于焙笼中，每焙笼放入3层团包茶，再将焙笼放于焙窟上，焙笼顶加盖焙苈，当手触焙笼上部团包纸面有热度即可。”（补火）“补火后，趁热装箱，将茶叶装入内衬有锡箔纸或毛边纸的茶箱内，即可入库，供下一步处理。 ”（装箱）",
+   "source": "S01",
+   "loc": "5.12—5.16"
+  },
+  "K22": {
+   "theme": "判词",
+   "text": "“茶谈及岩茶，其精髓无疑在于匠心独运的制茶技艺。叶启桐深谙此道，他领悟到，制茶之核心，乃在于维护茶叶那鲜活的生命力。自茶树上精心采摘的叶片，经过萎凋、做青、炒青等一道道精细工序，最终蜕变为绿叶红镶边、清香四溢的武夷岩茶，其生命之火并未熄灭，而是以一种更为优雅的形式，深藏于每一片茶叶之中。\n\n优质的茶叶，色泽鲜亮，口感醇厚，韵味悠长，这些皆源于其内在的生命力。因此，制茶的过程，便是对茶叶生命的细心呵护与珍视。每一道工序，都是对茶叶生命的守护与唤醒，是对其生命之美的赞颂与呈现。制茶，正是一场“呵护生命、绽放美丽”的旅程。”",
+   "source": "S04",
+   "loc": "访谈"
+  },
+  "K23": {
+   "theme": "非遗",
+   "text": "“2006年5月20日，武夷岩茶（大红袍）制作技艺经中华人民共和国国务院批准列入第一批国家级非物质文化遗产名录（项目编号：VII—63）。”",
+   "source": "S01",
+   "loc": "引言"
+  },
+  "K24": {
+   "theme": "非遗",
+   "text": "2022年，「中国传统制茶技艺及其相关习俗」（Traditional tea processing techniques and associated social practices in China）列入联合国教科文组织人类非物质文化遗产代表作名录。",
+   "source": "S05",
+   "loc": "名录页"
+  }
+ },
+ "C": {
+  "C01": {
+   "theme": "采青",
+   "text": "“在武夷山，大部分茶园的采摘早已实现机械化，效率远超人工。然而，顶级岩茶的诞生，却离不开人的双手。尤其是‘三坑两涧’这些核心产区……讲究‘开面采’，须凭经验判断每棵茶树的状态，精准摘下最合适的芽叶，这是机器无法胜任的。”",
+   "source": "S17",
+   "loc": "2026-07-01 中国网"
+  },
+  "C02": {
+   "theme": "采青",
+   "text": "“人工采摘成本高，传统采茶机难分老嫩、易损茶青，直接影响品质。”“传统茶产业要突破发展瓶颈，非遗技艺要实现代代相传，必须依靠科技创新的力量。”",
+   "source": "S18",
+   "loc": "2026-01-07 闽北日报（方舟）"
+  },
+  "C03": {
+   "theme": "萎凋",
+   "text": "首批国家级非物质文化遗产武夷岩茶（大红袍）制作技艺传承人游玉琼“智能化设备能够有效提升生产效率、统一出品标准，但无法替代制茶人对鲜叶、火候与风味的精细判断。”",
+   "source": "S19",
+   "loc": "2026-10-30 北京大学（游玉琼）"
+  },
+  "C04": {
+   "theme": "萎凋",
+   "text": "“它不像工业产品，可以按照统一标准批量生产。每一年的温度、湿度、光照都不同，每一天采下来的鲜叶状态也不同。”",
+   "source": "S16",
+   "loc": "2026-06-15 闽北日报（刘国英）"
+  },
+  "C05": {
+   "theme": "做青",
+   "text": "“在机械化程度越来越高的今天，传统手工技艺究竟还有多大意义?近年来，机械设备不断更新，参与制茶的程度也越来越深，关于“手工”和“机械”的话题也是品茶界经久不衰的话题。在不少消费者认知里，“手工茶”意味着品质更好，“机制茶”则代表着品质一般、价格低廉。对此，刘国英并不同意将机械与手工做简单的二元对立，他说了自己的看法:\"手工茶并非所有工序都要用手工。”他说，过去条件有限，许多工序只能依靠人工完成。现在有更加先进的设备，解决了很多过去难以解决的问题。例如，做青的过程中，每隔一段时间就需要工人揉捻，而采用机械设备不仅效率更高，品质也更加稳定。烘干的步骤也是如此，若遇上阴雨天，没有足够的日照将茶叶表面的细胞水分带走，将会影响后续制作。机械的参与能使品质更加稳定。\n但与此同时，有些环节仍然离不开手工。特别是做青和精制焙火。因为这些工序不仅关系到品质，还关系到茶叶最终呈现出来的个性。机器可以保证标准化，却很难完全替代经验积累形成的判断。“该用手工的用手工，该用机器的用机器。”他说。在他看来，非遗传承并不意味着拒绝现代技术。无论采用什么方式，最终的结果都要体现在一杯茶上。说到这里，刘国英用了十二个字概括自己对好茶的理解:“轻而不青，淡而不薄，香而不艳。\"轻而不青，是指火功轻，却没有青味;淡而不薄，是指茶汤看起来不浓重，却有足够的厚度;香而不艳，则是香气高雅持久，而不是浓烈张扬。\n刘国英认为制茶的很多环节，都不是越多越好，也不是越重越好，而是恰到好处。尊重自然，顺应规律，不刻意。追求极端，而是在技术上寻找平衡。而要达到恰到好处则需要极致的把控。-杯茶喝到最后，香气、滋味不断变化。或许，品一杯武夷岩茶，本就是一个慢慢理解它的过程”",
+   "source": "S16",
+   "loc": "2026-06-15 闽北日报（刘国英）"
+  },
+  "C06": {
+   "theme": "做青",
+   "text": "“工在她看来，传统工艺并非机械复刻固定流程，而是制茶人依托长年实践经验、因地制宜动态调整的专业感知体系。在坚守古法的基础上，她还分享了团队在品种选育、生态种植、智能采茶与智能烘焙等领域的创新探索，引发在场师生对古法技艺与现代科技如何共生的思考。”",
+   "source": "S19",
+   "loc": "2026-10-30 北京大学（游玉琼）"
+  },
+  "C09": {
+   "theme": "焙火",
+   "text": "“‘文火慢炖’则考验制茶人对火候与时间的精准把控。”",
+   "source": "S19",
+   "loc": "2026-10-30 北京大学（游玉琼）"
+  }
+ }
+};
+const STEP_K = {"caiqing": ["K01", "K02"], "weidiao": ["K03", "K04", "K05", "K06"], "zuoqing": ["K07", "K08", "K09", "K10", "K11", "K12", "K13", "K14"], "shaqing": ["K15", "K16", "K17", "K18"], "beihuo": ["K19", "K20", "K21"]};
+const SIDE_C = {"caiqing": {"hand": ["C01", "C02"], "machine": ["C01", "C02"]}, "weidiao": {"hand": ["C03", "C04"], "machine": ["C03"]}, "zuoqing": {"hand": ["C05", "C06"], "machine": ["C05", "C03"]}, "shaqing": {"hand": ["C03", "C05"], "machine": ["C03", "C05"]}, "beihuo": {"hand": ["C03", "C05", "C09"], "machine": ["C03", "C05"]}};
+
+const STEPS = [
+ {id:"caiqing",name:"采青",char:"采",weight:.15,
+  kcTitle:"开面采",
+  kcText:REVIEWED.K.K01.text, src:"DB35/T 2157-2023 · 5.1",
+  hand:{name:"手工"},
+  machine:{name:"采茶机"},
+  judge:{l:"看开面",r:"机器"}},
+
+ {id:"weidiao",name:"萎凋",char:"萎",weight:.15,
+  kcTitle:"倒青程度",
+  kcText:REVIEWED.K.K05.text, src:"DB35/T 2157-2023 · 5.2.3",
+  hand:{name:"手工"},
+  machine:{name:"智能化设备"},
+  judge:{l:"看叶色/第二叶",r:"智能化设备"}},
+
+ {id:"zuoqing",name:"做青",char:"做",weight:.30,
+  kcTitle:"看青做青、看天做青",
+  kcText:REVIEWED.K.K07.text, src:"DB35/T 2157-2023 · 5.3.1",
+  hand:{name:"手工"},
+  machine:{name:"机械设备"},
+  judge:{l:"看青/看天",r:"机械设备"}},
+
+ {id:"shaqing",name:"杀青",char:"杀",weight:.15,
+  kcTitle:"斜锅炒青",
+  kcText:"“宜使用斜锅进行炒青，当锅底壁发白，手伸至锅口上方手背有一定灼热感但又可承受时，则锅温已达到初炒温度要求。”", src:"DB35/T 2157-2023 · 5.4.1",
+  hand:{name:"手工"},
+  machine:{name:"机械设备"},
+  judge:{l:"手背试温",r:"机械设备"}},
+
+ {id:"beihuo",name:"焙火",char:"焙",weight:.25,
+  kcTitle:"初焙",
+  kcText:"“用手判断茶叶接近半干时即应翻焙……当茶叶不粘手并有刺手感时即可下焙进行扬簸。”", src:"DB35/T 2157-2023 · 5.8",
+  hand:{name:"手工"},
+  machine:{name:"机械设备"},
+  judge:{l:"手判半干",r:"机械设备"}}
+];
+
+const OPEN_LABELS=["芽头（未开面）","开面 3–4 叶","过老"];
+const WITHER_LABELS=["青绿","转暗 · 第二叶下垂","过萎"];
+const PROCESS = [
+ {id:"caiqing", value:1},
+ {id:"weidiao", mode:1, degree:1},
+ {id:"zuoqing", hours:9},
+ {id:"shaqing", double:1},
+ {id:"beihuo", hours:7}
+];
+function freshProcess(){ return PROCESS.map(p=>JSON.parse(JSON.stringify(p))); }
+
+const state = {screen:"cover", i:0, s:STEPS.map(()=>({tool:.45,judge:.45})), p:freshProcess()};
+
+function fit(){
+  const sc = Math.min(window.innerWidth/1600, window.innerHeight/1000);
+  $("#stage").style.transform = `translate(-50%,-50%) scale(${sc})`;
+}
+window.addEventListener("resize", fit); fit();
+
+function calc(){
+  let c=0;
+  STEPS.forEach((st,i)=>{const o=state.s[i]; const m=.6*o.tool+.4*o.judge; c+=st.weight*(1-m);});
+  const C=Math.round(c*100);
+  return {C,E:100-C};
+}
+function handCount(){ return state.s.filter(o=>(.6*o.tool+.4*o.judge)<=.33).length; }
+
+function renderNav(){
+  $("#steps").innerHTML = STEPS.map((st,i)=>{
+    const cls = state.screen==="end" ? "done" : (i===state.i && state.screen==="game" ? "on" : (i<state.i?"done":""));
+    return `<div class="sn ${cls}" data-i="${i}"><span class="n">${st.char}</span><span class="t">${st.name}</span></div>`;
+  }).join("");
+  $$("#steps .sn").forEach(el=>el.addEventListener("click",()=>{
+    const i=+el.dataset.i;
+    if (i<=state.i || state.screen==="end"){ state.i=i; state.screen="game"; showScreen("game"); }
+  }));
+}
+
+function showScreen(name){
+  state.screen=name;
+  $$(".screen").forEach(s=>s.classList.remove("on"));
+  $("#"+name).classList.add("on");
+  renderNav();
+  if(name==="game") renderStep();
+  if(name==="end") renderEnd();
+}
+
+function words(o){
+  const tw = o.tool<.45?"器具偏手工":o.tool>.55?"器具偏机械":"器具均衡";
+  const jw = o.judge<.45?"判断靠眼":o.judge>.55?"判断更多依赖设备":"判断兼顾";
+  return {tw,jw};
+}
+
+function zuoqingStatus(h){
+  if(h<6) return {text:"偏轻 · 红边初显",cls:"warn"};
+  if(h<8) return {text:"红边显现",cls:"warn"};
+  if(h<=10) return {text:"发酵偏重 · 朱砂红",cls:"ok"};
+  return {text:"偏重 · 过发酵",cls:"bad"};
+}
+function beihuoStatus(h){
+  if(h<2) return {text:"初焙 / 走水",cls:"warn"};
+  if(h<5) return {text:"翻焙",cls:"warn"};
+  if(h<6.5) return {text:"复焙",cls:"warn"};
+  return {text:"足火",cls:"ok"};
+}
+function renderProcess(){
+  const st=STEPS[state.i], p=state.p[state.i], el=$("#process");
+  if(st.id==="caiqing"){
+    el.innerHTML=`<div class="proc"><b>开面度</b><input id="procRange" type="range" min="0" max="2" step="1" value="${p.value}"><span class="val" id="procVal"></span><span class="ctl-hint">拖动滑块</span></div>`;
+  }else if(st.id==="weidiao"){
+    el.innerHTML=`<div class="proc"><b>复式萎凋</b><button class="seg" data-mode="0">一次晒</button><button class="seg" data-mode="1">两晒两晾</button><span class="seq" id="procSeq"></span><span class="ctl-hint">点击选择</span></div><div class="proc"><b>晒青程度</b><input id="procRange" type="range" min="0" max="2" step="1" value="${p.degree}"><span class="val" id="procVal"></span><span class="ctl-hint">拖动滑块</span></div>`;
+  }else if(st.id==="zuoqing"){
+    el.innerHTML=`<div class="proc"><b>做青总时长</b><input id="procRange" type="range" min="0" max="12" step="0.5" value="${p.hours}"><span class="val" id="procVal"></span><span class="proc-status" id="procStatus"></span><span class="hint">参考 8–10h</span><span class="ctl-hint">拖动滑块</span></div>`;
+  }else if(st.id==="shaqing"){
+    el.innerHTML=`<div class="proc"><b>炒揉方式</b><button class="seg" data-double="0">单炒单揉</button><button class="seg" data-double="1">双炒双揉</button><span class="proc-status" id="procStatus"></span><span class="ctl-hint">点击选择</span></div>`;
+  }else if(st.id==="beihuo"){
+    el.innerHTML=`<div class="proc"><b>足火时长</b><input id="procRange" type="range" min="0" max="8" step="0.5" value="${p.hours}"><span class="val" id="procVal"></span><span class="proc-status" id="procStatus"></span><span class="hint">参考约 7h</span><span class="ctl-hint">拖动滑块</span></div>`;
+  }
+  const range=$("#procRange");
+  if(range){
+    range.addEventListener("input",()=>{
+      const v=+range.value;
+      if(st.id==="caiqing") p.value=v;
+      else if(st.id==="weidiao") p.degree=v;
+      else if(st.id==="zuoqing"||st.id==="beihuo") p.hours=v;
+      updateProcessUI();
+    });
+  }
+  $$("#process [data-mode]").forEach(btn=>btn.addEventListener("click",()=>{p.mode=+btn.dataset.mode;updateProcessUI();}));
+  $$("#process [data-double]").forEach(btn=>btn.addEventListener("click",()=>{p.double=+btn.dataset.double;updateProcessUI();}));
+  updateProcessUI();
+}
+function updateProcessUI(){
+  const st=STEPS[state.i], p=state.p[state.i];
+  const range=$("#procRange");
+  if(st.id==="caiqing"){
+    if(range) range.value=p.value;
+    $("#procVal").textContent=OPEN_LABELS[p.value]||"";
+  }else if(st.id==="weidiao"){
+    if(range) range.value=p.degree;
+    $("#procVal").textContent=WITHER_LABELS[p.degree]||"";
+    $$("#process [data-mode]").forEach(btn=>btn.classList.toggle("on", +btn.dataset.mode===p.mode));
+    $("#procSeq").textContent=p.mode?"晒 → 晾 → 晒 → 晾":"晒 → 晾";
+  }else if(st.id==="zuoqing"){
+    if(range) range.value=p.hours;
+    $("#procVal").textContent=p.hours.toFixed(1)+" h";
+    const s=zuoqingStatus(p.hours), el=$("#procStatus");
+    el.className="proc-status "+s.cls;
+    el.innerHTML=`<i class="proc-dot"></i><span>${s.text}</span>`;
+  }else if(st.id==="shaqing"){
+    $$("#process [data-double]").forEach(btn=>btn.classList.toggle("on", +btn.dataset.double===p.double));
+    const s=p.double?{text:"初炒 → 初揉 → 复炒 → 复揉",cls:"ok"}:{text:"初炒 → 初揉",cls:"warn"}, el=$("#procStatus");
+    el.className="proc-status "+s.cls;
+    el.innerHTML=`<i class="proc-dot"></i><span>${s.text}</span>`;
+  }else if(st.id==="beihuo"){
+    if(range) range.value=p.hours;
+    $("#procVal").textContent=p.hours.toFixed(1)+" h";
+    const s=beihuoStatus(p.hours), el=$("#procStatus");
+    el.className="proc-status "+s.cls;
+    el.innerHTML=`<i class="proc-dot"></i><span>${s.text}</span>`;
+  }
+}
+function processSummary(){
+  const p=state.p;
+  const z=zuoqingStatus(p[2].hours), b=beihuoStatus(p[4].hours);
+  return `采青：${OPEN_LABELS[p[0].value]} ｜ 萎凋：${p[1].mode?"两晒两晾":"一次晒"} · ${WITHER_LABELS[p[1].degree]} ｜ 做青：${p[2].hours.toFixed(1)}h · ${z.text} ｜ 杀青：${p[3].double?"双炒双揉":"单炒单揉"} ｜ 焙火：${p[4].hours.toFixed(1)}h · ${b.text}`;
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function knowItem(id,row){
+  const src=row.source==="S01"?"DB35/T 2157-2023":row.source;
+  return `<div class="knowitem"><div class="knowtext">${esc(row.text)}</div><div class="knowmeta">${esc(id)} · ${esc(src)} · ${esc(row.loc)}</div></div>`;
+}
+function openStepKnow(){
+  const st=STEPS[state.i], ids=STEP_K[st.id]||[];
+  $("#stepTitle").textContent=`${st.name} · 工序知识（${ids.length} 条）`;
+  $("#stepList").innerHTML=ids.map(id=>knowItem(id,REVIEWED.K[id])).join("");
+  $("#stepModal .modal-box").scrollTop=0;
+  $("#stepModal").classList.add("on");
+}
+function openSideKnow(side){
+  const st=STEPS[state.i], ids=(SIDE_C[st.id]||{})[side]||[];
+  $("#sideTitle").textContent=`${st.name} · ${side==="hand"?"手工":"机械"}辅助知识（${ids.length} 条）`;
+  $("#sideList").innerHTML=ids.map(id=>knowItem(id,REVIEWED.C[id])).join("");
+  $("#sideModal .modal-box").scrollTop=0;
+  $("#sideModal").classList.add("on");
+}
+function bindSideInfo(){
+  $$("#toolL .bigkinfo,#toolR .bigkinfo").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    openSideKnow(b.dataset.side);
+  }));
+}
+
+function renderStep(){
+  renderNav();
+  const st=STEPS[state.i], o=state.s[state.i];
+  $("#eyebrow").textContent = `0${state.i+1} / 05 · ${st.name}`;
+  $("#headTitle").innerHTML = `<em>${st.name}</em>：手工经验与设备，如何配合？`;
+  $("#toolL").innerHTML = `<b>手</b> · ${st.hand.name}<button class="bigkinfo" data-side="hand" title="查看手工辅助知识" aria-label="查看手工辅助知识"><span class="bigseal">知</span><span><small>点击查看</small></span></button>`;
+  $("#toolR").innerHTML = `<b>械</b> · ${st.machine.name}<button class="bigkinfo" data-side="machine" title="查看机械辅助知识" aria-label="查看机械辅助知识"><span class="bigseal">知</span><span><small>点击查看</small></span></button>`;
+  $("#judgeL").innerHTML = `<b>眼</b> · ${st.judge.l}`;
+  $("#judgeR").innerHTML = `<b>表</b> · ${st.judge.r}`;
+  $("#kcTitle").textContent = st.kcTitle;
+  $("#kcText").textContent = st.kcText;
+  $("#kcSrc").textContent = st.src;
+  state.prevPlot=null;
+  renderProcess();
+  bindSideInfo();
+  paint();
+}
+
+function paint(){
+  const st=STEPS[state.i], o=state.s[state.i];
+  $("#thumbTool").style.left=(o.tool*100)+"%";
+  $("#thumbJudge").style.left=(o.judge*100)+"%";
+  $("#trackTool").setAttribute("aria-valuenow",Math.round(o.tool*100));
+  $("#trackJudge").setAttribute("aria-valuenow",Math.round(o.judge*100));
+  $("#toolPct").textContent=Math.round(o.tool*100)+"%";
+  $("#judgePct").textContent=Math.round(o.judge*100)+"%";
+
+  const m=Math.round((.6*o.tool+.4*o.judge)*100);
+  $("#comboPct").textContent=m;
+  $("#formula").innerHTML=`${Math.round(o.tool*100)} × 0.6 ＋ ${Math.round(o.judge*100)} × 0.4<br>＝ ${(o.tool*60+o.judge*40).toFixed(1)} ≈ ${m}`;
+
+  const {C,E}=calc();
+  $("#craftNum").textContent=C;
+  $("#effNum").textContent=E;
+
+  const w=words(o);
+  $("#explain").textContent=`当前方案：${w.tw}，${w.jw}。`;
+
+  const px=20+E*1.9, py=150-C*1.4;
+  const ghost=$("#plotGhost");
+  if(state.prevPlot){
+    ghost.setAttribute("cx",state.prevPlot.cx.toFixed(1));
+    ghost.setAttribute("cy",state.prevPlot.cy.toFixed(1));
+    ghost.style.display="";
+  }else{
+    ghost.style.display="none";
+  }
+  state.prevPlot={cx:px,cy:py};
+  $("#plotPoint").setAttribute("cx",px.toFixed(1));
+  $("#plotPoint").setAttribute("cy",py.toFixed(1));
+
+  $("#toolL").classList.toggle("on",o.tool<.5);
+  $("#toolR").classList.toggle("on",o.tool>=.5);
+  $("#judgeL").classList.toggle("on",o.judge<.5);
+  $("#judgeR").classList.toggle("on",o.judge>=.5);
+
+  $$(".preset").forEach(b=>b.classList.remove("on"));
+  if (Math.abs(o.tool-.15)<.06 && Math.abs(o.judge-.15)<.06) $('[data-preset="hand"]').classList.add("on");
+  else if (Math.abs(o.tool-.45)<.06 && Math.abs(o.judge-.45)<.06) $('[data-preset="balance"]').classList.add("on");
+  else if (Math.abs(o.tool-.8)<.06 && Math.abs(o.judge-.8)<.06) $('[data-preset="machine"]').classList.add("on");
+}
+
+function bindTrack(el,key){
+  const set=e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width;
+    state.s[state.i][key]=Math.min(1,Math.max(0,x));
+    paint();
+  };
+  el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);set(e);});
+  el.addEventListener("pointermove",e=>{if(e.buttons)set(e);});
+  el.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+      e.preventDefault();
+      const d=e.key==="ArrowRight"?.05:-.05;
+      state.s[state.i][key]=Math.min(1,Math.max(0,state.s[state.i][key]+d));
+      paint();
+    }
+  });
+}
+bindTrack($("#trackTool"),"tool");
+bindTrack($("#trackJudge"),"judge");
+
+$("#toolL").addEventListener("click",()=>{state.s[state.i].tool=.1;paint();});
+$("#toolR").addEventListener("click",()=>{state.s[state.i].tool=.9;paint();});
+$("#judgeL").addEventListener("click",()=>{state.s[state.i].judge=.1;paint();});
+$("#judgeR").addEventListener("click",()=>{state.s[state.i].judge=.9;paint();});
+
+$$(".preset").forEach(b=>b.addEventListener("click",()=>{
+  const v={hand:.15,balance:.45,machine:.8}[b.dataset.preset];
+  state.s[state.i]={tool:v,judge:v}; paint();
+}));
+
+$("#prevBtn").addEventListener("click",()=>{if(state.i>0){state.i--;renderStep();}else{showScreen("cover");}});
+
+$("#nextBtn").addEventListener("click",()=>{
+  if(state.i<STEPS.length-1){state.i++;renderStep();}
+  else showScreen("end");
+});
+
+function heritage(){
+  const {C,E}=calc();
+  const hands=handCount();
+  const T=Math.round(.8*C+.2*(hands/5*100));
+  let grade="流失";
+  if(T>=80)grade="完整"; else if(T>=65)grade="良好"; else if(T>=50)grade="尚可"; else if(T>=35)grade="勉强";
+  let name,verdict;
+  if(C<35){name="手艺失传";verdict="机器还在转，可没人会看青了。你留下了厂，没留下手艺。";}
+  else if(E>=62){name="茶厂老板";verdict="厂子大了，手工线停了。你活下来了，只是那泡茶不再是你的。";}
+  else if(C>70){name="孤守";verdict="茶还是那个味，可买茶的人没了。你守住了手艺，没守住人。";}
+  else if(C>=52 && T>=50){name="活态传承";verdict="留住了大半手艺，也留住了人。这大概是非遗最好的样子。";}
+  else {name="普通茶农";verdict="一年又一年，不上不下。手艺还在，只是没被看见。";}
+  return {C,E,T,grade,name,verdict,hands};
+}
+
+function renderEnd(){
+  const r=heritage();
+  $("#tNum").textContent=r.T;
+  $("#tGrade").textContent=r.grade;
+  $("#tForm").textContent=`＝ ${r.C} × 0.8 ＋ ${Math.round(r.hands/5*100)}% × 0.2`;
+  $("#endName").textContent = r.name;
+  $("#endProcess").textContent = `工艺记录（不计入 C/E/T）：${processSummary()}`;
+  $("#endVerdict").textContent=r.verdict;
+  $("#endCraft").textContent=r.C;
+  $("#endEff").textContent=r.E;
+  $("#endHand").textContent=r.hands;
+  $("#endRows").innerHTML = `<div class="rowhead"><span></span><span>器具</span><span>判断</span><span></span></div>` +
+    STEPS.map((st,i)=>{
+      const o=state.s[i], t=Math.round(o.tool*100), j=Math.round(o.judge*100);
+      return `<div class="row"><span class="nm">${st.name}</span>
+        <span class="bar2"><i style="width:${t}%"></i></span>
+        <span class="bar2 j"><i style="width:${j}%"></i></span>
+        <span class="tag">${t}/${j}</span></div>`;
+    }).join("");
+}
+
+$("#startBtn").addEventListener("click",()=>{showScreen("game");});
+$("#restartBtn").addEventListener("click",()=>{
+  state.i=0; state.s=STEPS.map(()=>({tool:.45,judge:.45})); state.p=freshProcess();
+  showScreen("cover");
+});
+
+$("#ruleBtn").addEventListener("click",()=>$("#ruleModal").classList.add("on"));
+$("#ruleClose").addEventListener("click",()=>$("#ruleModal").classList.remove("on"));
+$("#ruleModal").addEventListener("click",e=>{if(e.target.id==="ruleModal")$("#ruleModal").classList.remove("on");});
+
+$("#stepKnow").addEventListener("click",openStepKnow);
+$("#stepClose").addEventListener("click",()=>$("#stepModal").classList.remove("on"));
+$("#stepModal").addEventListener("click",e=>{if(e.target.id==="stepModal")$("#stepModal").classList.remove("on");});
+$("#sideClose").addEventListener("click",()=>$("#sideModal").classList.remove("on"));
+$("#sideModal").addEventListener("click",e=>{if(e.target.id==="sideModal")$("#sideModal").classList.remove("on");});
+
+/* 截图参数：?step=3&s=tool,judge,... */
+const q=new URLSearchParams(location.search);
+if(q.get("step")){
+  state.i=Math.min(4,Math.max(0,+q.get("step")-1));
+  const v=(q.get("s")||"").split(",").map(Number).filter(n=>!isNaN(n));
+  if(v.length>=10) state.s=STEPS.map((_,i)=>({tool:v[i*2],judge:v[i*2+1]}));
+  showScreen("game");
+} else if(q.get("screen")==="end"){
+  const v=(q.get("s")||"").split(",").map(Number).filter(n=>!isNaN(n));
+  if(v.length>=10) state.s=STEPS.map((_,i)=>({tool:v[i*2],judge:v[i*2+1]}));
+  showScreen("end");
+} else {
+  renderNav();
+}
+</script>
+</body>
+</html>
