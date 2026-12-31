@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="花生企鹅的个人主页" />
+  <title>花生企鹅 · Personal Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Peanut Penguin home"><span class="brand-dot">✦</span> PEANUT PENGUIN</a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="home" data-i18n="navHome">首页</button>
+      <button class="nav-link" data-page="volunteer" data-i18n="navVolunteer">志愿经历</button>
+      <button class="nav-link" data-page="campus" data-i18n="navCampus">校园生活</button>
+      <button class="nav-link" data-page="gallery" data-i18n="navGallery">照片集</button>
+    </nav>
+    <button class="language-toggle" id="languageToggle" aria-label="Switch language">EN <span>/</span> 中</button>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">你好，我是</p>
+        <h1 data-i18n="name">花生企鹅</h1>
+        <p class="lead" data-i18n="intro">在语言与智能的交界处学习、表达与连接。</p>
+        <div class="identity-card">
+          <div class="identity-line"><span data-i18n="schoolLabel">学校</span><strong data-i18n="school">上海交通大学外国语学院</strong></div>
+          <div class="identity-line"><span data-i18n="majorLabel">专业</span><strong data-i18n="major">英语（语言智能）</strong></div>
+          <div class="identity-line"><span data-i18n="roleLabel">学生工作</span><strong data-i18n="role">2511 团支书</strong></div>
+        </div>
+        <button class="text-action" data-go="volunteer"><span data-i18n="explore">探索我的经历</span> <b>→</b></button>
+      </div>
+      <div class="hero-portrait">
+        <div class="portrait-ring"></div>
+        <img src="头像.jpg" alt="花生企鹅的头像" data-alt-zh="花生企鹅的头像" data-alt-en="Peanut Penguin portrait" />
+        <p class="photo-note" data-i18n="photoNote">TO GO FAR, GO TOGETHER.</p>
+      </div>
+      <div class="hero-stats">
+        <div><strong>06</strong><span data-i18n="statEvents">志愿活动</span></div>
+        <div><strong>22<span class="unit" data-i18n="hoursUnit">小时+</span></strong><span data-i18n="statService">明确记录的服务时长</span></div>
+        <div><strong>02</strong><span data-i18n="statOrgs">校园组织</span></div>
+      </div>
+    </section>
+
+    <section class="page" id="volunteer">
+      <div class="page-heading">
+        <p class="eyebrow">01 — <span data-i18n="volunteerKicker">SERVICE LOG</span></p>
+        <h2 data-i18n="volunteerTitle">把热忱留在每一次抵达</h2>
+        <p data-i18n="volunteerDesc">从赛道边到地铁站，从舞台幕后到校园活动现场。</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item"><div class="timeline-date">2025.10.29</div><div class="timeline-content"><span class="tag">02H</span><h3 data-i18n="v1title">邀你化身“地铁翻译官”！</h3><p data-i18n="v1date">2025年10月29日 · 16:00—18:00</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">2025.12.03</div><div class="timeline-content"><span class="tag">12H</span><h3 data-i18n="v2title">上海马拉松志愿活动</h3><p data-i18n="v2date">2025年12月3日 · 00:00—12:00</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">2026.03.21</div><div class="timeline-content"><span class="tag">05H</span><h3 data-i18n="v3title">春日雅集秩序志愿者</h3><p data-i18n="v3date">2026年3月21日 · 17:00—22:00</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">2026.04.09—12</div><div class="timeline-content"><span class="tag" data-i18n="days2">2天</span><h3 data-i18n="v4title">人节舞台志愿者劳动学时录入</h3><p data-i18n="v4date">2026年4月9日 23:30 — 4月12日 12:00</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">2026.06.12—13</div><div class="timeline-content"><span class="tag" data-i18n="days1">1天</span><h3 data-i18n="v5title">鼓舞和团体操志愿活动 - 3</h3><p data-i18n="v5date">2026年6月12日 08:00 — 6月13日 18:00</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">2026.06.12—14</div><div class="timeline-content"><span class="tag" data-i18n="days2">2天</span><h3 data-i18n="v6title">邀你化身“地铁翻译官”（6.12）</h3><p data-i18n="v6date">2026年6月12日 16:30 — 6月14日 17:00</p></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="campus">
+      <div class="page-heading split-heading"><div><p class="eyebrow">02 — <span data-i18n="campusKicker">CAMPUS LIFE</span></p><h2 data-i18n="campusTitle">在热爱里协作，在舞台后发光</h2></div><p data-i18n="campusDesc">组织活动、连接同学，也在每一次共同创作中积蓄能量。</p></div>
+      <div class="org-grid">
+        <article class="org-card blue"><span>01</span><div><p class="org-label" data-i18n="orgLabel">学生组织</p><h3 data-i18n="org1">校学生会文体部成员</h3><p data-i18n="org1desc">用活动让校园生活更有温度与节奏。</p></div><b>↗</b></article>
+        <article class="org-card orange"><span>02</span><div><p class="org-label" data-i18n="orgLabel">学生组织</p><h3 data-i18n="org2">SJTU 音乐剧社外联部成员</h3><p data-i18n="org2desc">让创意、舞台与更多可能相遇。</p></div><b>↗</b></article>
+      </div>
+      <div class="quote-block"><span>“</span><p data-i18n="quote">语言让我看见更广阔的世界，协作让我成为其中的一部分。</p></div>
+    </section>
+
+    <section class="page" id="gallery">
+      <div class="page-heading"><p class="eyebrow">03 — <span data-i18n="galleryKicker">PORTRAIT</span></p><h2 data-i18n="galleryTitle">一只在路上的企鹅</h2><p data-i18n="galleryDesc">把好奇、善意和一点点勇气，装进行囊。</p></div>
+      <div class="gallery-layout">
+        <figure class="gallery-main"><img src="头像.jpg" alt="花生企鹅的旅行头像" data-alt-zh="花生企鹅的旅行头像" data-alt-en="Peanut Penguin on a journey" /><figcaption data-i18n="caption">北方的风，和一位小小的旅伴。</figcaption></figure>
+        <aside class="gallery-side"><div class="mini-photo"><img src="头像.jpg" alt="企鹅玩偶特写" data-alt-zh="企鹅玩偶特写" data-alt-en="Penguin plush close-up" /></div><p data-i18n="gallerySide">下一段故事，正在发生。</p><button class="text-action" data-go="home"><span data-i18n="backHome">回到首页</span> <b>↑</b></button></aside>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 PEANUT PENGUIN</span><span data-i18n="footer">MADE WITH WARMTH</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
